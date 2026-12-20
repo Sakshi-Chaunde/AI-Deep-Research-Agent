@@ -29,7 +29,7 @@ console.log(aiMsg.messages[aiMsg.messages.length-1]?.content)
     return res.json({response:aiMsg?.messages[aiMsg.messages.length-1]?.content})
 })
 
-app.listen(port , ()=>{
+app.listen(port ,"0.0.0.0", ()=>{
     console.log(`server started at port ${port}`);
 })
 
