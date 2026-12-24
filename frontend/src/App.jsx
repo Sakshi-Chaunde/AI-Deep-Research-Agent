@@ -314,7 +314,8 @@ export default function App() {
     setIsLoading(true);
 
     try {
-      const res = await fetch("/chat", {
+      const apiUrl = import.meta.env.VITE_API_URL || "/chat";
+      const res = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query }),
@@ -346,7 +347,7 @@ export default function App() {
         {
           id: crypto.randomUUID(),
           role: "assistant",
-          content: `Could not reach the Deep Research Agent backend. Make sure the backend server is running on port 5000.\n\nDetails: ${err.message}`,
+          content: `Could not reach the Deep Research Agent backend. Please make sure the backend server is running and VITE_API_URL is configured.\n\nDetails: ${err.message}`,
           timestamp: formatTime(),
           isError: true,
         },
